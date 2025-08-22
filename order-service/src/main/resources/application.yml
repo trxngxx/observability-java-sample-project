@@ -1,0 +1,36 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:h2:mem:orders;DB_CLOSE_DELAY=-1
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: true
+  otel:
+    exporter:
+      otlp:
+        endpoint: http://otel-collector:4318
+    traces:
+      sampler:
+        probability: 1.0
+    logs:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics, prometheus
+  metrics:
+    export:
+      otlp:
+        enabled: true
+        url: http://otel-collector:4318/v1/metrics
